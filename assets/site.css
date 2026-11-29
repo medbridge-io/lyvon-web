@@ -604,3 +604,5 @@ html body footer .lv-biz>span{display:inline}
 html body footer .lv-biz-sep>span+span::before{content:" · "}
 /* 2026-11-28: no reserved space under the footer while the mobile dock is hidden */
 html.lv-has-dock.lv-dock-off body{padding-bottom:0}
+
+.lv-navdd{position:relative;display:inline-flex;align-items:center;min-height:44px}.lv-navdd>a .ic{width:12px;height:12px;margin-left:4px;vertical-align:-1px;opacity:.8}.lv-navdd-menu{position:absolute;top:100%;left:-16px;display:none;padding-top:6px;z-index:30}.lv-navdd-menu>span{display:flex;flex-direction:column;min-width:190px;padding:8px 0;background:#F7F7F4;box-shadow:0 8px 24px rgba(0,0,0,.18)}.lv-navdd:hover .lv-navdd-menu,.lv-navdd:focus-within .lv-navdd-menu{display:block}.lv-navdd-menu a{display:flex;align-items:center;min-height:44px;padding:0 16px;color:#17191C!important;letter-spacing:.04em;white-space:nowrap}.lv-navdd-menu a:hover{background:#EBECE9}.lv-divs a{color:inherit;text-decoration:none;white-space:nowrap}.lv-divs a:hover{color:#FFFFFF;text-decoration:underline}
