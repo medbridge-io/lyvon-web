@@ -27,10 +27,10 @@
   --ring: 0 0 0 3px color-mix(in srgb, var(--primary) 30%, transparent);
   --dur-press: .12s; --dur-ui: .18s; --ease-ui: cubic-bezier(.2, .8, .2, 1);
   --dur-cine: 1.1s; --ease-cine: cubic-bezier(.16, .8, .24, 1);
-  --btn-h: 48px; --btn-h-sm: 44px; --btn-h-lg: 56px; --btn-px: 22px; --btn-r: var(--r); --btn-fw: 650; --btn-fs: 15px;
+  --btn-h: 48px; --btn-h-sm: 44px; --btn-h-lg: 56px; --btn-px: 22px; --btn-r: var(--r); --btn-fw: 600; --btn-fs: 15px;
   --card-r: var(--r-lg); --card-p: var(--s6);
-  --chip-fs: 12.5px; --chip-fw: 650; --chip-px: 10px; --chip-py: 4px;
-  --eyebrow-fs: 12.5px; --eyebrow-fw: 700; --eyebrow-ls: .1em;
+  --chip-fs: 12.5px; --chip-fw: 600; --chip-px: 10px; --chip-py: 4px;
+  --eyebrow-fs: 12.5px; --eyebrow-fw: 500; --eyebrow-ls: .1em;
   --field-h: 48px; --field-r: var(--r); --field-border: 1.5px;
   --ic-stroke: 1.75;
   color-scheme: light;
