@@ -622,7 +622,7 @@ footer.lv-ondark nav.lv-fnav{row-gap:32px!important}footer nav.lv-fnav .lv-fcol 
 /* 2026-11-30 unslop: quiet section labels, one weight scale, neutral footer heads, plain MedPath criteria icons */
 html body .lv-eb2{letter-spacing:0!important;text-transform:none!important;font-weight:500!important}
 html body .lv-ecb,html body .lv-chooser-h{letter-spacing:0!important;text-transform:none!important;font-weight:500!important}
-strong,b{font-weight:600}
+strong,b,th{font-weight:600}
 .lv-fnav .lv-fcol:nth-child(1),.lv-fnav .lv-fcol:nth-child(2),.lv-fnav .lv-fcol:nth-child(3){--dl:rgba(247,247,244,.55)}
 footer nav.lv-fnav .lv-fcol a.lv-fhead{color:#F7F7F4!important}
 html body .lv-ic-badge.lv-ic-plain{background:transparent!important;color:#5F6367!important;width:auto;height:auto;place-items:start;margin:8px 0 10px}
