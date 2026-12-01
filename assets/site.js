@@ -702,7 +702,7 @@ window.lvTS = (function () {
   var path = location.pathname;
   var m = path.match(/^\/(ko|ja|zh-Hant)(\/|$)/), L = m ? m[1] : 'en', base = m ? '/' + L + '/' : '/';
   var rest = path.slice(base.length - 1);
-  if (/^\/(book|salon|card|legal)(\/|$)/.test(rest) || /^\/(book|salon|card|legal)(\/|$)/.test(path)) return;
+  if (/^\/(book|salon|card|legal|diagnosis)(\/|$)/.test(rest) || /^\/(book|salon|card|legal|diagnosis)(\/|$)/.test(path)) return;
   if (!document.querySelector('.lv-root, [class$="-root"]') && !document.querySelector('header')) return;
   var T = {
     en: { nav: 'Quick actions', home: '50 topics', cta: 'Book a free lesson', chat: 'Email', href: 'mailto:hello@lyvon.io' },
@@ -711,11 +711,11 @@ window.lvTS = (function () {
     'zh-Hant': { nav: '快速選單', home: '口試50題', cta: '預約免費課程', chat: 'LINE 諮詢', chatCta: '用 LINE 諮詢', href: 'https://lin.ee/qQFkeDX' }
   }[L];
   var mc = /^\/programs\/medconnect(\/|$)/.test(rest) || /^\/programs\/medconnect(\/|$)/.test(path);
-  var ctaHref = base + 'book/', ctaText = T.cta;
+  // first step everywhere: the free 15-minute oral diagnosis (the 50-minute free lesson stays in each page's #book section)
+  var ctaHref = base + 'diagnosis/', ctaText = { en: 'Free 15-min oral diagnosis', ko: '무료 15분 구술 진단', ja: '無料15分 口頭試験診断', 'zh-Hant': '免費15分鐘口試診斷' }[L];
   // on a program page, every link to the booking form carries the program
   var pg = (rest.match(/^\/programs\/(medpath|medbridge)(\/|$)/) || [])[1];
   if (pg) {
-    ctaHref += '?program=' + pg;
     document.querySelectorAll('a[href]').forEach(function (a) { if (a.getAttribute('href') === base + 'book/') a.setAttribute('href', base + 'book/?program=' + pg); });
   }
   var cr = /^\/programs\/career(\/|$)/.test(rest);
@@ -735,14 +735,14 @@ window.lvTS = (function () {
   // KO / JA: chat (Kakao / LINE) is the main action, the free-lesson form sits on the side
   var chatFirst = (L === 'ko' || L === 'ja' || L === 'zh-Hant') && !mc && !cr;
   var cal = ic('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>');
-  var freeShort = { ko: '무료 수업', ja: '無料レッスン', 'zh-Hant': '免費課程' }[L];
+  var freeShort = { ko: '15분 진단', ja: '15分診断', 'zh-Hant': '15分鐘診斷' }[L];
   dock.innerHTML = chatFirst ?
     '<a class="lv-dock-side" href="' + base + '#guide">' + home + '<span>' + T.home + '</span></a>' +
     '<a class="lv-dock-cta ' + (L === 'ko' ? 'lv-dock-kakao' : 'lv-dock-line') + '" href="' + T.href + '"' + ext + '>' + T.chatCta + ' <span aria-hidden="true">→</span></a>' +
     '<a class="lv-dock-side" href="' + ctaHref + '">' + cal + '<span>' + freeShort + '</span></a>'
     :
     '<a class="lv-dock-side" href="' + base + '#guide">' + home + '<span>' + T.home + '</span></a>' +
-    '<a class="lv-dock-cta" href="' + ctaHref + '">' + ctaText + ' <span aria-hidden="true">→</span></a>' +
+    '<a class="lv-dock-cta" href="' + ctaHref + '">' + (L === 'en' && !mc && !cr ? 'Free 15-min diagnosis' : ctaText) + ' <span aria-hidden="true">→</span></a>' +
     '<a class="lv-dock-side" href="' + T.href + '"' + ext + '>' + chat + '<span>' + T.chat + '</span></a>';
   document.body.appendChild(dock);
   document.documentElement.classList.add('lv-has-dock');
@@ -751,8 +751,8 @@ window.lvTS = (function () {
   stick.className = 'lv-stick';
   var onPage = !mc && !cr && document.getElementById('book') && document.getElementById('contact');
   stick.innerHTML = chatFirst ?
-    '<div><a class="lv-stick-brand" href="' + base + '">LYVON</a><span class="lv-stick-acts"><a class="lv-stick-chat" href="' + (onPage ? '#book' : ctaHref) + '">' + ctaText + '</a><a class="lv-stick-cta ' + (L === 'ko' ? 'lv-dock-kakao' : 'lv-dock-line') + '" href="' + T.href + '"' + ext + '>' + T.chatCta + ' <span aria-hidden="true">→</span></a></span></div>'
-    : '<div><a class="lv-stick-brand" href="' + base + '">LYVON</a><span class="lv-stick-acts"><a class="lv-stick-chat" href="' + T.href + '"' + ext + '>' + T.chat + '</a><a class="lv-stick-cta" href="' + (onPage ? '#book' : ctaHref) + '">' + ctaText + ' <span aria-hidden="true">→</span></a></span></div>';
+    '<div><a class="lv-stick-brand" href="' + base + '">LYVON</a><span class="lv-stick-acts"><a class="lv-stick-chat" href="' + ctaHref + '">' + ctaText + '</a><a class="lv-stick-cta ' + (L === 'ko' ? 'lv-dock-kakao' : 'lv-dock-line') + '" href="' + T.href + '"' + ext + '>' + T.chatCta + ' <span aria-hidden="true">→</span></a></span></div>'
+    : '<div><a class="lv-stick-brand" href="' + base + '">LYVON</a><span class="lv-stick-acts"><a class="lv-stick-chat" href="' + T.href + '"' + ext + '>' + T.chat + '</a><a class="lv-stick-cta" href="' + ctaHref + '">' + ctaText + ' <span aria-hidden="true">→</span></a></span></div>';
   document.body.appendChild(stick);
   // free welcome guide (50 oral-exam topics): open the guide form on this page, or on the home page if this page has none
   dock.firstChild.addEventListener('click', function (e) {
