@@ -685,3 +685,10 @@ p a:not([class]){padding-block:10px}
 .lv-ondark input[type=checkbox]:checked::before{transform:rotate(45deg) scale(1)}
 .lv-ondark input[type=checkbox]:focus-visible{outline:2px solid #F7F7F4;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lv-ondark input[type=checkbox],.lv-ondark input[type=checkbox]::before{transition:none}}
+/* 12/2 slot rows keep date + time side by side when errors show; one message per row */
+.lv-slot{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center}
+.lv-slot .lv-slot-n{flex:0 0 7.5em}
+.lv-slot input[type=date],.lv-slot select{flex:1 1 0;min-width:0}
+.lv-slot .lv-err{flex:0 0 100%;order:9;margin:0}
+.lv-slot .lv-err~.lv-err{display:none}
+@media (max-width:600px){.lv-slot .lv-slot-n{flex:0 0 100%}}
