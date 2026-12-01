@@ -389,13 +389,13 @@ window.lvTS = (function () {
       if (!valid(gform)) { say(gmsg, E.sum, 'err', true); return; }
       var d = collect(gform, { type: 'guide', source: location.pathname + ' · ' + window.lvVia, siteLang: lang });
       d.guideLang = d.replyLang;
-      var btn = $('button[type="submit"]', gform); btn.disabled = true; say(gmsg, t.send);
+      var btn = $('button[type="submit"]', gform); btn.disabled = true; btnBusy(btn, true); say(gmsg, t.send);
       post({ type: 'guide', company: d.lv_hp_x7 || '', data: d }, gform).then(function () {
         var sentTo = d.email;
-        say(gmsg, ''); gform.reset(); if (gl) gl.value = { en: 'EN', ko: 'KO', ja: 'JA', zh: 'ZH' }[lang] || 'EN'; btn.disabled = false;
+        say(gmsg, ''); gform.reset(); if (gl) gl.value = { en: 'EN', ko: 'KO', ja: 'JA', zh: 'ZH' }[lang] || 'EN'; btn.disabled = false; btnBusy(btn, false);
         guideDone(sentTo);
         window.lvTrack('guide_request', { page: location.pathname });
-      }).catch(function () { say(gmsg, t.err, 'err'); btn.disabled = false; try { btn.focus(); } catch (x) {} });
+      }).catch(function () { say(gmsg, t.err, 'err'); btn.disabled = false; btnBusy(btn, false); try { btn.focus(); } catch (x) {} });
     });
   }
 
@@ -452,6 +452,9 @@ window.lvTS = (function () {
     box.appendChild(w); try { w.focus(); } catch (x) {}
   }
 
+  // ---------- form buttons: a spinner while sending ----------
+  function btnBusy(b, on) { if (!b) return; if (on) b.style.setProperty('--lv-fg', getComputedStyle(b).color); b.classList.toggle('lv-busy', !!on); b.setAttribute('aria-busy', on ? 'true' : 'false'); }
+
   // ---------- 3-step lesson form ----------
   var book = $('#book');
   if (book && $('[data-step="1"]', book)) {
@@ -482,7 +485,7 @@ window.lvTS = (function () {
           var d = { type: 'lesson', source: 'web · ' + location.pathname + (program ? ' · ' + program : '') + ' · ' + window.lvVia, siteLang: lang };
           steps.forEach(function (f) { if (f.tagName === 'FORM') collect(f, d); });
           ['preparation', 'schools'].forEach(function (k) { if (!d[k]) d[k] = 'Not answered'; });
-          var btn = $('button[type="submit"]', s); btn.disabled = true;
+          var btn = $('button[type="submit"]', s); btn.disabled = true; btnBusy(btn, true);
           var m2 = $('.lv-formmsg', s) || msg; say(m2, t.send);
           post({ type: 'lesson', company: d.lv_hp_x7 || '', data: d }, s).then(function () {
             window.lvTrack('lesson_request', { program: program || 'none', page: location.pathname });
@@ -494,8 +497,8 @@ window.lvTS = (function () {
             steps.forEach(function (f) { clearErrs(f); });
             $$('details.lv-more', book).forEach(function (x) { x.open = false; });
             cond(); presetCountry();
-            btn.disabled = false; show(4, true);
-          }).catch(function () { say(m2, t.err, 'err'); btn.disabled = false; });
+            btn.disabled = false; btnBusy(btn, false); show(4, true);
+          }).catch(function () { say(m2, t.err, 'err'); btn.disabled = false; btnBusy(btn, false); });
         });
       }
       $$('[data-to]', s).forEach(function (b) {
@@ -922,4 +925,39 @@ window.lvTS = (function () {
     a.addEventListener('touchmove', function (e) { var t = e.touches[0]; if (Math.abs(t.clientX - sx) > 10 || Math.abs(t.clientY - sy) > 10) moved = true; }, { passive: true });
     a.addEventListener('touchend', function (e) { if (moved) return; e.preventDefault(); location.href = a.href; }, { passive: false });
   });
+})();
+
+// ---------- highlighter on a page's key phrase (.lv-hl): drawn once when it comes into view ----------
+(function () {
+  'use strict';
+  var els = document.querySelectorAll('.lv-hl');
+  if (!els.length) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm || !('IntersectionObserver' in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add('lv-hl-on'); }); return; }
+  document.documentElement.classList.add('lv-hl-anim');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lv-hl-on'); io.unobserve(e.target); } });
+  }, { threshold: 0.8 });
+  Array.prototype.forEach.call(els, function (e) { io.observe(e); });
+})();
+
+// ---------- reading progress on insight articles ----------
+(function () {
+  'use strict';
+  if (!/\/insights\/[^/]+\/?$/.test(location.pathname)) return;
+  var art = document.querySelector('article') || document.querySelector('main') || document.body;
+  var bar = document.createElement('div');
+  bar.className = 'lv-progress'; bar.setAttribute('aria-hidden', 'true');
+  bar.appendChild(document.createElement('i'));
+  document.body.appendChild(bar);
+  var raf = 0;
+  function paint() {
+    raf = 0;
+    var r = art.getBoundingClientRect(), h = r.height - window.innerHeight;
+    var k = h > 0 ? Math.min(1, Math.max(0, -r.top / h)) : 1;
+    bar.firstChild.style.transform = 'scaleX(' + k.toFixed(4) + ')';
+  }
+  window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+  window.addEventListener('resize', paint);
+  paint();
 })();
