@@ -465,6 +465,43 @@ window.lvTS = (function () {
   // ---------- form buttons: a spinner while sending ----------
   function btnBusy(b, on) { if (!b) return; if (on) b.style.setProperty('--lv-fg', getComputedStyle(b).color); b.classList.toggle('lv-busy', !!on); b.setAttribute('aria-busy', on ? 'true' : 'false'); }
 
+  // ---------- preferred lesson slots (book page) ----------
+  (function () {
+    var box = document.querySelector('.lv-slots'); if (!box) return;
+    var hid = box.querySelector('input[name="preferredTimes"]'), form = box.closest('form');
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var ymd = function (d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+    var now = new Date(), min = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 2), max = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 60);
+    var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var rows = Array.prototype.slice.call(box.querySelectorAll('.lv-slot'));
+    var parse = function (v) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v || ''); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; };
+    function fill(sel, d) {
+      var keep = sel.value; sel.innerHTML = '';
+      var o = document.createElement('option'); o.value = ''; o.textContent = d ? box.getAttribute('data-time') : box.getAttribute('data-pick'); sel.appendChild(o);
+      if (d) { var last = (d.getDay() === 0 || d.getDay() === 6) ? 17 : 22; for (var h = 9; h <= last; h++) { var x = document.createElement('option'); x.value = x.textContent = pad(h) + ':00'; sel.appendChild(x); } }
+      sel.disabled = !d; if (d && keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
+    }
+    function sync() {
+      var out = [];
+      rows.forEach(function (r, i) {
+        var di = r.querySelector('input[type="date"]'), ti = r.querySelector('select'), d = parse(di.value);
+        if (d && di.value >= ymd(min) && di.value <= ymd(max) && ti.value) out.push((i + 1) + ') ' + di.value + ' (' + WD[d.getDay()] + ') ' + ti.value);
+      });
+      hid.value = out.length ? out.join('; ') + ' [KST/JST]' : '';
+    }
+    rows.forEach(function (r) {
+      var di = r.querySelector('input[type="date"]'), ti = r.querySelector('select');
+      di.min = ymd(min); di.max = ymd(max);
+      di.addEventListener('change', function () {
+        var d = parse(di.value);
+        if (d && (di.value < di.min || di.value > di.max)) { di.value = ''; d = null; }
+        fill(ti, d); sync();
+      });
+      ti.addEventListener('change', sync);
+    });
+    if (form) form.addEventListener('reset', function () { setTimeout(function () { rows.forEach(function (r) { fill(r.querySelector('select'), null); }); hid.value = ''; }, 0); });
+  })();
+
   // ---------- 3-step lesson form ----------
   var book = $('#book');
   if (book && $('[data-step="1"]', book)) {
