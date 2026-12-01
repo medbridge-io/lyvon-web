@@ -678,3 +678,10 @@ p a:not([class]){padding-block:10px}
 .lv-option-dark input[type=radio]:checked::before{transform:scale(1)}
 .lv-option-dark input[type=radio]:focus-visible{outline:2px solid #F7F7F4;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lv-option-dark input[type=radio]::before{transition:none}}
+/* 12/2 dark checkbox: clear checked state on every browser (iOS drew a pale tick on a pale box) */
+.lv-ondark input[type=checkbox]{-webkit-appearance:none;appearance:none;flex:none;width:20px!important;height:20px!important;margin:0;border-radius:5px;border:2px solid rgba(247,247,244,.6);background:transparent;display:inline-grid;place-content:center;cursor:pointer;vertical-align:middle;transition:background-color .15s,border-color .15s}
+.lv-ondark input[type=checkbox]::before{content:"";width:5px;height:10px;margin-top:-2px;border:solid #17191C;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .15s ease-out}
+.lv-ondark input[type=checkbox]:checked{background:#F2B705;border-color:#F2B705}
+.lv-ondark input[type=checkbox]:checked::before{transform:rotate(45deg) scale(1)}
+.lv-ondark input[type=checkbox]:focus-visible{outline:2px solid #F7F7F4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lv-ondark input[type=checkbox],.lv-ondark input[type=checkbox]::before{transition:none}}
