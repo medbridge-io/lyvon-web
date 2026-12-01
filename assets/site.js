@@ -942,6 +942,11 @@ window.lvTS = (function () {
   'use strict';
   var els = document.querySelectorAll('.lv-hl');
   if (!els.length) return;
+  // on a dark section (light text) the band is a translucent amber so the words stay readable
+  Array.prototype.forEach.call(els, function (e) {
+    var m = (getComputedStyle(e).color || '').match(/\d+/g);
+    if (m && (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) > 160) e.classList.add('lv-hl-dark');
+  });
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (calm || !('IntersectionObserver' in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add('lv-hl-on'); }); return; }
   document.documentElement.classList.add('lv-hl-anim');
