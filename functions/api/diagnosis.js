@@ -2,7 +2,7 @@
 // Free 15-minute oral diagnosis: student details + 4 recorded answers.
 // Forwards to the LYVON diagnosis Apps Script web app, which saves the recordings to Drive,
 // adds a row to the diagnosis sheet and emails the team.
-// Env (Pages → Settings → Variables, type "Secret"): DIAG_SCRIPT_URL, APPS_SCRIPT_SECRET (same secret as the lesson form)
+// Env (Pages → Settings → Variables, type "Secret"): DIAG_SCRIPT_URL, and DIAG_SECRET (falls back to APPS_SCRIPT_SECRET)
 // Optional TURNSTILE_SECRET: same behaviour as /api/lesson-request.
 const MAX = 12_000_000;            // whole request (base64 audio included)
 const AUDIO_MAX = 2_800_000;       // one answer, base64 chars (~2 MB of audio; 90 s at 48 kbps is ~0.55 MB)
@@ -14,7 +14,8 @@ const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, header
 const clean = v => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, FIELD_MAX);
 
 export async function onRequestPost({ request, env }) {
-  if (!env.DIAG_SCRIPT_URL || !env.APPS_SCRIPT_SECRET) return json({ ok: false, error: 'not_configured' }, 500);
+  const SECRET = env.DIAG_SECRET || env.APPS_SCRIPT_SECRET;
+  if (!env.DIAG_SCRIPT_URL || !SECRET) return json({ ok: false, error: 'not_configured' }, 500);
   const origin = request.headers.get('origin') || request.headers.get('referer') || '';
   if (!SITE.test(origin)) return json({ ok: false, error: 'origin' }, 403);
   const len = +(request.headers.get('content-length') || 0);
@@ -53,7 +54,7 @@ export async function onRequestPost({ request, env }) {
     audio.push({ q, mime, sec: Math.min(Math.max(+a.sec || 0, 0), 120), b64: b });
   }
   if (audio.length !== 4) return json({ ok: false, error: 'audio_missing' }, 400);
-  const payload = JSON.stringify({ secret: env.APPS_SCRIPT_SECRET, data: d, audio });
+  const payload = JSON.stringify({ secret: SECRET, data: d, audio });
   for (let i = 0; i < 2; i++) {
     let r;
     try { r = await fetch(env.DIAG_SCRIPT_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: payload, redirect: 'follow' }); }
