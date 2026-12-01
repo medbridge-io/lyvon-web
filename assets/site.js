@@ -252,6 +252,16 @@ window.lvTS = (function () {
     el.addEventListener('click', function (e) { e.preventDefault(); toggleGuide(guide && guide.hidden); });
   });
   if (guide) guide.addEventListener('click', function (e) { if (e.target === guide) toggleGuide(false); });
+  // on phones the guide is a bottom sheet: a swipe down from its top edge closes it
+  if (guide && guide.firstElementChild) {
+    var sheet = guide.firstElementChild;
+    sheet.addEventListener('pointerdown', function (e) {
+      if (window.innerWidth > 600 || sheet.scrollTop > 0) return;
+      if (e.clientY - sheet.getBoundingClientRect().top > 44) return;
+      var y0 = e.clientY;
+      window.addEventListener('pointerup', function (u) { if (u.clientY - y0 > 60) toggleGuide(false); }, { once: true });
+    });
+  }
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
     if (guide && !guide.hidden) toggleGuide(false);

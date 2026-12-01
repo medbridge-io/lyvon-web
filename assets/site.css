@@ -639,3 +639,12 @@ button.lv-busy::after { content: ""; position: absolute; left: 50%; top: 50%; bo
 .lv-progress { position: fixed; left: 0; right: 0; top: 0; height: 3px; z-index: 60; pointer-events: none; }
 .lv-progress i { display: block; height: 100%; background: #20344A; transform-origin: 0 50%; transform: scaleX(0); }
 @media (prefers-reduced-motion: reduce) { button.lv-busy::after { animation-duration: 2.4s; } }
+/* phones: the welcome-guide dialog is a bottom sheet (slides up; swipe down from the top edge to close) */
+@media (max-width: 600px) {
+  .lv-guide { align-items: flex-end !important; padding: 0 !important; }
+  .lv-guide > div { width: 100% !important; max-width: none !important; border-radius: 22px 22px 0 0 !important; max-height: 92dvh; padding-top: 26px !important; position: relative; animation: lv-sheet .28s cubic-bezier(.2,.8,.2,1); }
+  .lv-guide > div::before { content: ""; position: absolute; top: 10px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 2px; background: rgba(15,26,38,.22); }
+}
+@keyframes lv-sheet { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .lv-guide > div { animation: none !important; } }
+
