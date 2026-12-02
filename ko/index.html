@@ -89,7 +89,7 @@ a{color:#0F1A26}a:hover{color:#20344A}
 }
 @media (prefers-reduced-motion: reduce){.lv-slide,.lv-city{transition:none}}
 </style>
-<link href="/assets/v2.css?v=3" rel="stylesheet"/>
+<link href="/assets/v2.css?v=4" rel="stylesheet"/>
 </head><body class="lv-v2b">
 <a class="lv-skip" href="#main">본문으로 건너뛰기</a>
 <div class="lv-guidebar lv-v2bar"><button data-act="guide" type="button" class="lv-v2bar-b"><strong style="font-weight:600;color:#FFFFFF">무료 웰컴 가이드</strong><span class="lv-gb-m"> · 구술시험 토픽 50</span><span class="lv-gb-sub"> — LYVON 프로그램 소개 + 셈멜바이스 <b class="lv-gb-b">구술시험 토픽 50</b></span> <span aria-hidden="true" style="color:#FFFFFF"> <svg aria-hidden="true" class="ic" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5 12h14"></path><path d="m13 5 7 7-7 7"></path></svg></span></button></div>
@@ -98,9 +98,9 @@ a{color:#0F1A26}a:hover{color:#20344A}
 <main id="main">
 <section aria-label="LYVON — 서울, 도쿄, 마닐라" style="position: relative; background: #0F1A26; overflow: hidden">
 <div aria-hidden="true" class="lv-v2tri" style="position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px">
-<picture><source type="image/avif" srcset="/assets/img/city-seoul-800.avif 800w, /assets/img/city-seoul-1334.avif 1334w" sizes="(max-width: 700px) 100vw, 34vw"><img src="/assets/img/city-seoul-hq.jpg" srcset="/assets/img/city-seoul-hq-sm.webp 800w, /assets/img/city-seoul-hq.webp 1334w" sizes="(max-width: 700px) 100vw, 34vw" alt="" width="1334" height="2000" fetchpriority="high" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 62%; display: block"></picture>
-<picture><source type="image/avif" srcset="/assets/img/city-tokyo-night-800.avif 800w, /assets/img/city-tokyo-night-1200.avif 1200w" sizes="(max-width: 700px) 100vw, 34vw"><img src="/assets/img/city-tokyo-night-hq.jpg" srcset="/assets/img/city-tokyo-night-hq-sm.webp 800w, /assets/img/city-tokyo-night-hq.webp 1200w" sizes="(max-width: 700px) 100vw, 34vw" alt="" width="1200" height="1797" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: 37% 52%; display: block"></picture>
-<picture><source type="image/avif" srcset="/assets/img/city-manila-800.avif 800w, /assets/img/city-manila-1200.avif 1200w, /assets/img/city-manila-1800.avif 1800w" sizes="(max-width: 700px) 100vw, 34vw"><img src="/assets/img/city-manila-hq.jpg" srcset="/assets/img/city-manila-hq-sm.webp 1000w, /assets/img/city-manila-hq.webp 1800w" sizes="(max-width: 700px) 100vw, 34vw" alt="" width="1800" height="1198" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; display: block"></picture>
+<picture class="on" data-city="seoul"><source type="image/avif" srcset="/assets/img/city-seoul-800.avif 800w, /assets/img/city-seoul-1334.avif 1334w" sizes="(max-width: 700px) 100vw, 34vw"><img src="/assets/img/city-seoul-hq.jpg" srcset="/assets/img/city-seoul-hq-sm.webp 800w, /assets/img/city-seoul-hq.webp 1334w" sizes="(max-width: 700px) 100vw, 34vw" alt="" width="1334" height="2000" fetchpriority="high" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 62%; display: block"></picture>
+<picture data-city="tokyo"><source type="image/avif" srcset="/assets/img/city-tokyo-night-800.avif 800w, /assets/img/city-tokyo-night-1200.avif 1200w" sizes="(max-width: 700px) 100vw, 34vw"><img src="/assets/img/city-tokyo-night-hq.jpg" srcset="/assets/img/city-tokyo-night-hq-sm.webp 800w, /assets/img/city-tokyo-night-hq.webp 1200w" sizes="(max-width: 700px) 100vw, 34vw" alt="" width="1200" height="1797" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: 37% 52%; display: block"></picture>
+<picture data-city="manila"><source type="image/avif" srcset="/assets/img/city-manila-800.avif 800w, /assets/img/city-manila-1200.avif 1200w, /assets/img/city-manila-1800.avif 1800w" sizes="(max-width: 700px) 100vw, 34vw"><img src="/assets/img/city-manila-hq.jpg" srcset="/assets/img/city-manila-hq-sm.webp 1000w, /assets/img/city-manila-hq.webp 1800w" sizes="(max-width: 700px) 100vw, 34vw" alt="" width="1800" height="1198" decoding="async" style="width: 100%; height: 100%; object-fit: cover; object-position: 45% 50%; display: block"></picture>
 </div>
 <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(15, 26, 38, 0.6)"></div>
 <div class="lv-hero-in" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 128px 24px 112px; color: #F7F7F4; display: flex; flex-direction: column; gap: 26px">
@@ -310,7 +310,7 @@ a{color:#0F1A26}a:hover{color:#20344A}
 </form>
 </div>
 </div>
-<script defer="" src="/assets/v2.js?v=2"></script><script defer="" src="/assets/site.js?v=20261202a"></script>
+<script defer="" src="/assets/v2.js?v=3"></script><script defer="" src="/assets/site.js?v=20261202a"></script>
 <script src="https://wcs.pstatic.net/wcslog.js"></script>
 <script>
 if(!wcs_add) var wcs_add = {};

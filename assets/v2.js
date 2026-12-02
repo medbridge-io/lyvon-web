@@ -42,3 +42,23 @@
       .catch(function () { say(T[3], true); btn.disabled = false; });
   });
 })();
+
+/* home hero on phones: show the three city photos one at a time
+   (ko/en start with Seoul, ja/zh-Hant with Tokyo — the first one is marked .on in the HTML) */
+(function () {
+  var tri = document.querySelector('.lv-v2 .lv-v2tri');
+  if (!tri || !window.matchMedia) return;
+  var ps = Array.prototype.slice.call(tri.querySelectorAll('picture'));
+  if (ps.length < 2) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var mq = window.matchMedia('(max-width: 700px)');
+  var start = 0;
+  ps.forEach(function (p, i) { if (p.classList.contains('on')) start = i; });
+  var order = [start].concat(ps.map(function (_, i) { return i; }).filter(function (i) { return i !== start; }));
+  var k = 0;
+  setInterval(function () {
+    if (!mq.matches || document.hidden) return;
+    k = (k + 1) % order.length;
+    ps.forEach(function (p, i) { p.classList.toggle('on', i === order[k]); });
+  }, 5000);
+})();

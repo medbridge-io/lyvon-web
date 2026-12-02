@@ -165,3 +165,10 @@ html[lang=en] .lv-v2{word-break:normal}
 /* philosophy: founder photo beside the letter */
 .lv-v2 .lv-letter .lv-prose{margin:0!important;max-width:none!important;padding:0!important}
 @media (max-width:700px){.lv-v2 .lv-letter figure{flex-basis:100%!important;max-width:300px}}
+/* home hero on phones: one city photo at a time (desktop keeps the three side by side) */
+@media (max-width:700px){
+ .lv-v2 .lv-v2tri{display:block!important}
+ .lv-v2 .lv-v2tri picture{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+ .lv-v2 .lv-v2tri picture.on{opacity:1}
+}
+@media (max-width:700px) and (prefers-reduced-motion:reduce){.lv-v2 .lv-v2tri picture{transition:none}}
