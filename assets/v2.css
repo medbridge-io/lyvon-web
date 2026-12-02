@@ -172,3 +172,9 @@ html[lang=en] .lv-v2{word-break:normal}
  .lv-v2 .lv-v2tri picture.on{opacity:1}
 }
 @media (max-width:700px) and (prefers-reduced-motion:reduce){.lv-v2 .lv-v2tri picture{transition:none}}
+/* phones: centre each landmark in the full-width hero photo */
+@media (max-width:700px){
+ .lv-v2 .lv-v2tri picture[data-city=seoul] img{object-position:80% 60%!important}
+ .lv-v2 .lv-v2tri picture[data-city=tokyo] img{object-position:0% 55%!important}
+ .lv-v2 .lv-v2tri picture[data-city=manila] img{object-position:55% 50%!important}
+}
