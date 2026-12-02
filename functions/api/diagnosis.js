@@ -1,5 +1,5 @@
 // Cloudflare Pages Function: POST /api/diagnosis
-// Free 15-minute oral diagnosis: student details + 4 recorded answers.
+// Free 15-minute oral diagnosis: student details + 3 recorded answers (q4 still accepted).
 // Forwards to the LYVON diagnosis Apps Script web app, which saves the recordings to Drive,
 // adds a row to the diagnosis sheet and emails the team.
 // Env (Pages → Settings → Variables, type "Secret"): DIAG_SCRIPT_URL, and DIAG_SECRET (falls back to APPS_SCRIPT_SECRET)
@@ -53,7 +53,7 @@ export async function onRequestPost({ request, env }) {
     if (!MIMES.includes(mime) || !b || b.length > AUDIO_MAX || !/^[A-Za-z0-9+/=]+$/.test(b)) return json({ ok: false, error: 'audio' }, 400);
     audio.push({ q, mime, sec: Math.min(Math.max(+a.sec || 0, 0), 120), b64: b });
   }
-  if (audio.length !== 4) return json({ ok: false, error: 'audio_missing' }, 400);
+  if (audio.length < 3 || ![1, 2, 3].every(n => audio.some(x => x.q === n))) return json({ ok: false, error: 'audio_missing' }, 400);
   const payload = JSON.stringify({ secret: SECRET, data: d, audio });
   for (let i = 0; i < 2; i++) {
     let r;
