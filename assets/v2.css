@@ -160,3 +160,5 @@ html[lang=en] .lv-v2{word-break:normal}
 .lv-v2 .lv-pbtn:hover{opacity:.9}
 .lv-v2head .lv-hcta{min-height:40px;padding:0 18px;font-size:14px}
 @media (max-width:480px){.lv-v2 main .lv-pbtn{white-space:normal}}
+/* home hero: three city photos side by side (stacked on phones) */
+@media (max-width:700px){.lv-v2 .lv-v2tri{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(3,minmax(0,1fr))}}
