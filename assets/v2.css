@@ -175,3 +175,8 @@ html[lang=en] .lv-v2{word-break:normal}
 
 /* philosophy on phones: founder photo centred horizontally */
 @media (max-width:700px){.lv-v2 .lv-letter figure{margin:0 auto!important}}
+/* home hero on phones: the city name of the photo on screen turns bold */
+@media (max-width:700px){
+ .lv-v2 .lv-city{display:inline-block;transition:opacity .6s ease,transform .6s ease;opacity:.6}
+ .lv-v2 .lv-city.on{font-weight:700;opacity:1;transform:translateY(-1px)}
+}

@@ -55,10 +55,16 @@
   var start = 0;
   ps.forEach(function (p, i) { if (p.classList.contains('on')) start = i; });
   var order = [start].concat(ps.map(function (_, i) { return i; }).filter(function (i) { return i !== start; }));
+  var cities = Array.prototype.slice.call(document.querySelectorAll('.lv-v2 .lv-city'));
+  var show = function (n) {
+    ps.forEach(function (p, i) { p.classList.toggle('on', i === n); });
+    cities.forEach(function (c, i) { c.classList.toggle('on', i === n); });  /* SEOUL · TOKYO · MANILA, same order as the photos */
+  };
+  show(start);
   var k = 0;
   setInterval(function () {
     if (!mq.matches || document.hidden) return;
     k = (k + 1) % order.length;
-    ps.forEach(function (p, i) { p.classList.toggle('on', i === order[k]); });
+    show(order[k]);
   }, 5000);
 })();
