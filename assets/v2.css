@@ -155,3 +155,8 @@ html[lang=en] .lv-v2{word-break:normal}
 @media (max-width:640px){.lv-v2 .lv-darkcard{padding:22px 18px!important}}
 .lv-v2head .lv-burger{width:auto!important;min-width:44px;padding:0 14px 0 12px!important;gap:6px;white-space:nowrap;font-size:13px;line-height:1}
 .lv-v2head .lv-burger svg{width:18px;height:18px;flex:none}
+/* canvas pill buttons (kept apart from the legacy .lv-btn rule) */
+.lv-v2 .lv-pbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:500;line-height:1.3;text-decoration:none;box-sizing:border-box;text-align:center;white-space:nowrap;transition:opacity .2s,background-color .2s}
+.lv-v2 .lv-pbtn:hover{opacity:.9}
+.lv-v2head .lv-hcta{min-height:40px;padding:0 18px;font-size:14px}
+@media (max-width:480px){.lv-v2 main .lv-pbtn{white-space:normal}}
