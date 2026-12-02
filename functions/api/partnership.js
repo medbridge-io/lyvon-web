@@ -1,10 +1,12 @@
 // Cloudflare Pages Function: POST /api/partnership  (LYVON Global partnership inquiry form)
 // Delivery:
-//  1) PARTNER_SCRIPT_URL + PARTNER_SCRIPT_SECRET set → forwards to the "LYVON Partnership Receiver" Apps Script,
+//  1) PARTNER_SCRIPT_SECRET set (URL below, or PARTNER_SCRIPT_URL to override) → forwards to the "LYVON Partnership Receiver" Apps Script,
 //     which e-mails partnerships@lyvon.io (Reply-To: the sender) and logs the inquiry.
 //  2) Otherwise → falls back to the lesson-request Apps Script (APPS_SCRIPT_URL), so no inquiry is ever lost;
 //     it then arrives in the lead sheet and in the hello@lyvon.io team e-mail, marked "LYVON Global partnership".
 // Optional TURNSTILE_SECRET: same check as the lesson form.
+// Deployed web app of the "LYVON Partnership Receiver" Apps Script (patrick@lyvon.io). Not a secret: it refuses requests without PARTNER_SCRIPT_SECRET.
+const PARTNER_URL = 'https://script.google.com/macros/s/AKfycbyKVCsyTYCjn3iJpf-1hc55kHvFyzW2fzXmxhEQpkdDb_rStOOM1vsoRqX1nbtpJszK/exec';
 const MAX = 12000;
 const FIELD_MAX = 2000;
 const SITE = /^https:\/\/([a-z0-9-]+\.)?(lyvon\.io|lyvon-web\.pages\.dev)(\/|$)/i;
@@ -55,8 +57,8 @@ export async function onRequestPost({ request, env }) {
   if (!d.org || !d.name || !d.email || !d.message || !d.consent) return json({ ok: false, error: 'missing' }, 400);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return json({ ok: false, error: 'email' }, 400);
 
-  if (env.PARTNER_SCRIPT_URL && env.PARTNER_SCRIPT_SECRET) {
-    if (await post(env.PARTNER_SCRIPT_URL, { secret: env.PARTNER_SCRIPT_SECRET, data: d })) return json({ ok: true, via: 'partnerships' });
+  if (env.PARTNER_SCRIPT_SECRET) {
+    if (await post(env.PARTNER_SCRIPT_URL || PARTNER_URL, { secret: env.PARTNER_SCRIPT_SECRET, data: d })) return json({ ok: true, via: 'partnerships' });
   }
   if (env.APPS_SCRIPT_URL && env.APPS_SCRIPT_SECRET) {
     const lead = { type: 'lesson', name: d.name, email: d.email, consent: true, siteLang: d.siteLang, replyLang: d.siteLang,
