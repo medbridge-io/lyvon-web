@@ -87,7 +87,7 @@ html[lang=en] .lv-v2{word-break:normal}
 .lv-skip:focus{left:12px;top:12px}
 @media (prefers-reduced-motion:reduce){.lv-v2 .lv-slide,.lv-v2 .lv-city{transition:none!important}}
 /* the canvas design does not use scroll reveal; neutralise legacy classes */
-.lv-v2 .lv-rv,.lv-anim .lv-v2 .lv-rv{opacity:1!important;transform:none!important;transition:none!important}
+.lv-v2 .lv-rv,.lv-anim .lv-v2 .lv-stg{opacity:1!important;transform:none!important;transition:none!important}
 .lv-v2 details.lv-qa2>summary::after{content:none!important}
 /* FAQ answers + legal text from live content */
 .lv-v2 .lv-faqa{margin:0 0 22px;font-size:15px;line-height:1.8;color:#44484C}
@@ -185,3 +185,8 @@ html[lang=en] .lv-v2{word-break:normal}
  .lv-v2 #journey li{padding:20px 16px!important}
  .lv-v2 #journey li strong{white-space:nowrap;font-size:17px!important;letter-spacing:-0.01em}
 }
+/* 2026-12 motion: stagger reveal for card grids + gentle spring on pill buttons (off with reduced motion) */
+.lv-stg{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.lv-stg.lv-on{opacity:1;transform:none}
+@media (hover:hover){.lv-pbtn{transition:opacity .2s,background-color .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}.lv-pbtn:hover{transform:translateY(-2px)}.lv-pbtn:active{transform:translateY(0) scale(.98);transition-duration:.1s}}
+@media (prefers-reduced-motion:reduce){.lv-stg{opacity:1!important;transform:none!important;transition:none!important}.lv-pbtn,.lv-pbtn:hover{transform:none!important}}

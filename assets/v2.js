@@ -68,3 +68,24 @@
     show(order[k]);
   }, 5000);
 })();
+
+/* card grids: cards appear one after another (stagger, 0.05s apart) when they scroll into view */
+(function () {
+  if (!('IntersectionObserver' in window) || !window.matchMedia) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var grids = document.querySelectorAll('main section [style*="repeat(auto-fit"]');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      Array.prototype.forEach.call(e.target.children, function (c) { c.classList.add('lv-on'); setTimeout(function () { c.style.transitionDelay = ''; }, 1000); });
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  Array.prototype.forEach.call(grids, function (g) {
+    if (g.closest('form') || g.closest('main > section:first-child')) return;
+    var r = g.getBoundingClientRect();
+    if (r.top < window.innerHeight) return; /* already on screen at load: leave as is */
+    Array.prototype.forEach.call(g.children, function (c, i) { c.classList.add('lv-stg'); c.style.transitionDelay = Math.min(i, 8) * 50 + 'ms'; });
+    io.observe(g);
+  });
+})();
