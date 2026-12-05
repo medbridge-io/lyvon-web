@@ -190,3 +190,5 @@ html[lang=en] .lv-v2{word-break:normal}
 .lv-stg.lv-on{opacity:1;transform:none}
 @media (hover:hover){.lv-pbtn{transition:opacity .2s,background-color .2s,transform .35s cubic-bezier(.34,1.56,.64,1)}.lv-pbtn:hover{transform:translateY(-2px)}.lv-pbtn:active{transform:translateY(0) scale(.98);transition-duration:.1s}}
 @media (prefers-reduced-motion:reduce){.lv-stg{opacity:1!important;transform:none!important;transition:none!important}.lv-pbtn,.lv-pbtn:hover{transform:none!important}}
+/* the old site's compact sticky bar (added by site.js on scroll) doubles the new sticky header: hide it on redesigned pages */
+body:has(.lv-v2) .lv-stick{display:none!important}

@@ -89,3 +89,10 @@
     io.observe(g);
   });
 })();
+
+/* old compact sticky bar from site.js: the redesigned header is already sticky, so remove it */
+(function () {
+  if (!document.querySelector('.lv-v2')) return;
+  var kill = function () { Array.prototype.forEach.call(document.querySelectorAll('.lv-stick'), function (e) { e.remove(); }); };
+  kill(); document.addEventListener('DOMContentLoaded', kill); window.addEventListener('load', kill);
+})();
