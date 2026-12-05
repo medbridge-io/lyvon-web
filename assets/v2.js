@@ -85,7 +85,7 @@
     if (g.closest('form') || g.closest('main > section:first-child')) return;
     var r = g.getBoundingClientRect();
     if (r.top < window.innerHeight) return; /* already on screen at load: leave as is */
-    Array.prototype.forEach.call(g.children, function (c, i) { c.classList.add('lv-stg'); c.style.transitionDelay = Math.min(i, 8) * 50 + 'ms'; });
+    Array.prototype.forEach.call(g.children, function (c, i) { c.classList.add('lv-stg'); c.style.transitionDelay = Math.min(i, 8) * 80 + 'ms'; });
     io.observe(g);
   });
 })();
