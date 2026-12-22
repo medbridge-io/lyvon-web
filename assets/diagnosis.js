@@ -43,8 +43,25 @@
       rec.start(1000);
     }).catch(function () { say(C.mic); });
   }
+  // Questions read aloud in the LYVON examiner voice (same voice as the app's AI coach).
+  var voice = null, voiceBtn = null;
+  function quiet() {
+    if (voice) { voice.pause(); voice = null; }
+    if (voiceBtn) { voiceBtn.querySelector('.dg-ll').textContent = C.listen; voiceBtn.removeAttribute('aria-pressed'); voiceBtn = null; }
+  }
+  root.addEventListener('click', function (e) {
+    var l = e.target.closest('[data-listen]'); if (!l) return;
+    var was = voiceBtn; quiet(); if (was === l) return;
+    if (cur) stop();
+    voice = new Audio('/assets/audio/diagnosis/q' + l.getAttribute('data-listen') + '.mp3'); voiceBtn = l;
+    l.querySelector('.dg-ll').textContent = C.playing; l.setAttribute('aria-pressed', 'true');
+    voice.onended = voice.onerror = quiet;
+    voice.play().catch(quiet);
+    try { if (window.gtag) gtag('event', 'diagnosis_listen', { q: +l.getAttribute('data-listen') }); } catch (x) {}
+  });
   root.addEventListener('click', function (e) {
     var b = e.target.closest('[data-rec]'); if (!b) return;
+    quiet();
     var n = +b.getAttribute('data-rec');
     if (cur) { var was = cur.n; stop(); if (was === n) return; setTimeout(function () { start(n); }, 300); return; }
     start(n);
