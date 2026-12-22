@@ -14,3 +14,15 @@
   Cache-Control: public, max-age=31536000, immutable
 /api/*
   Cache-Control: no-store
+/diagnosis/
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+/ko/diagnosis/
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+/ja/diagnosis/
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
+/zh-Hant/diagnosis/
+  ! Permissions-Policy
+  Permissions-Policy: camera=(), microphone=(self), geolocation=()
