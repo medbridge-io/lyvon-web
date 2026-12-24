@@ -692,3 +692,8 @@ p a:not([class]){padding-block:10px}
 .lv-slot .lv-err{flex:0 0 100%;order:9;margin:0}
 .lv-slot .lv-err~.lv-err{display:none}
 @media (max-width:600px){.lv-slot .lv-slot-n{flex:0 0 100%}}
+/* Welcome guide form sits on a light panel inside the dark .lv-guide overlay: give its checkbox a visible border */
+.lv-guide .lv-guideform input[type=checkbox]{border-color:#6B7075}
+.lv-guide .lv-guideform input[type=checkbox]:checked{background:#4338CA;border-color:#4338CA}
+.lv-guide .lv-guideform input[type=checkbox]::before{border-color:#FFFFFF}
+.lv-guide .lv-guideform input[type=checkbox]:focus-visible{outline-color:#17191C}
