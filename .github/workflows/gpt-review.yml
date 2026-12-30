@@ -1,0 +1,78 @@
+name: GPT second review
+
+# 수동 실행 전용: GitHub > Actions > "GPT second review" > Run workflow
+# 공개 콘텐츠(insights/ 등)만 검사한다. 학생 데이터는 이 저장소에 없고, 보내지도 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      paths:
+        description: "검사할 파일 (쉼표로 구분, 예: ko/insights/science-terms-in-english/index.html)"
+        required: true
+      model:
+        description: "OpenAI 모델 이름"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Review with GPT
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ inputs.model || vars.OPENAI_MODEL || 'gpt-5' }}
+          PATHS: ${{ inputs.paths }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request, html
+          key = os.environ.get("OPENAI_API_KEY")
+          if not key:
+              sys.exit("OPENAI_API_KEY secret is not set")
+          allowed = ("insights/", "ko/insights/", "ja/insights/", "zh-Hant/insights/", "lectures/")
+          out = ["# GPT second review", ""]
+          for p in [x.strip() for x in os.environ["PATHS"].split(",") if x.strip()]:
+              if not p.startswith(allowed) or ".." in p:
+                  out += [f"## {p}", "건너뜀: 허용된 폴더(insights/, lectures/)가 아님", ""]
+                  continue
+              raw = open(p, encoding="utf-8").read()
+              m = re.search(r'<article class="lv-prose">(.*?)</article>', raw, re.S)
+              body = m.group(1) if m else raw
+              text = html.unescape(re.sub(r"<[^>]+>", " ", body))
+              text = re.sub(r"\s+", " ", text)[:60000]
+              req = {
+                  "model": os.environ["OPENAI_MODEL"],
+                  "store": False,
+                  "messages": [
+                      {"role": "system", "content": (
+                          "You are a strict independent fact-checker for medical-school admissions and "
+                          "biology/chemistry teaching content. Another AI wrote the text. List only real "
+                          "problems: factual errors, claims stronger than the cited sources support, wrong "
+                          "multiple-choice answer keys, wrong pronunciations, and contradictions. For each: "
+                          "quote the sentence, explain the problem, give the fix, and say how sure you are. "
+                          "If you cannot verify something, say so instead of guessing. Answer in Korean.")},
+                      {"role": "user", "content": f"FILE: {p}\n\n{text}"},
+                  ],
+              }
+              r = urllib.request.Request(
+                  "https://api.openai.com/v1/chat/completions",
+                  data=json.dumps(req).encode(),
+                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+              )
+              try:
+                  res = json.load(urllib.request.urlopen(r, timeout=300))
+                  ans = res["choices"][0]["message"]["content"]
+              except urllib.error.HTTPError as e:
+                  ans = f"API 오류 {e.code}: {e.read().decode()[:500]}"
+              out += [f"## {p}", "", ans, ""]
+          report = "\n".join(out)
+          open("gpt-review.md", "w", encoding="utf-8").write(report)
+          open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(report)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gpt-review
+          path: gpt-review.md
