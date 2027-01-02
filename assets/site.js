@@ -1013,3 +1013,21 @@ window.lvTS = (function () {
   window.addEventListener('resize', paint);
   paint();
 })();
+
+/* Pass-rate figure: count up once when it scrolls into view (skipped with reduced motion) */
+(function(){
+  function init(){
+    var els=document.querySelectorAll('.lv-rate[data-rate]'); if(!els.length) return;
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function run(el){
+      el.classList.add('is-on'); if(reduce) return;
+      var target=parseFloat(el.getAttribute('data-rate')), suf=el.getAttribute('data-suffix')||'%', t0=null, d=1100;
+      function step(ts){ if(!t0) t0=ts; var p=Math.min((ts-t0)/d,1), e=1-Math.pow(1-p,3); el.textContent=(target*e).toFixed(1)+suf; if(p<1) requestAnimationFrame(step); else el.textContent=target.toFixed(1)+suf; }
+      requestAnimationFrame(step);
+    }
+    if(!('IntersectionObserver' in window)){ for(var i=0;i<els.length;i++) run(els[i]); return; }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ run(x.target); io.unobserve(x.target); } }); },{threshold:0.5});
+    for(var j=0;j<els.length;j++) io.observe(els[j]);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();

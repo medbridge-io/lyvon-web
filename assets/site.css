@@ -697,3 +697,9 @@ p a:not([class]){padding-block:10px}
 .lv-guide .lv-guideform input[type=checkbox]:checked{background:#4338CA;border-color:#4338CA}
 .lv-guide .lv-guideform input[type=checkbox]::before{border-color:#FFFFFF}
 .lv-guide .lv-guideform input[type=checkbox]:focus-visible{outline-color:#17191C}
+
+/* Pass-rate figure: bold, count-up and one light sweep when it scrolls into view */
+.lv-rate{--rate-c:#4338CA;--rate-hi:#A5B4FC;display:inline-block;background:linear-gradient(100deg,var(--rate-c) 0%,var(--rate-c) 38%,var(--rate-hi) 50%,var(--rate-c) 62%,var(--rate-c) 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums}
+.lv-rate.is-on{animation:lvRateShine 2.6s ease-in-out .9s 1 both}
+@keyframes lvRateShine{0%{background-position:100% 0}100%{background-position:0 0}}
+@media (prefers-reduced-motion: reduce){.lv-rate.is-on{animation:none}}
